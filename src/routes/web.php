@@ -20,3 +20,6 @@ Route::get('/', function () {
 
 
 Route::get('/test', [TestController::class, 'index']);
+
+Route::get('/author', [AutherController::class, 'index']);
+Route::POST('/author', [AutherController::class, 'index']);
