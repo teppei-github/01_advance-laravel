@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TestController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\HelloController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,12 +16,13 @@ use App\Http\Controllers\TestController;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', [HelloController::class, 'index']);
+Route::get('/users', [HelloController::class, 'users']);
+
+
+Route::get('/employees', [HelloController::class, 'employees']);
+
+
+Route::get('/test/{greeting?}', function ($greeting = 'Goodmorning!!!!') {
+    return view('test');
 });
-
-
-Route::get('/test', [TestController::class, 'index']);
-
-Route::get('/author', [AutherController::class, 'index']);
-Route::POST('/author', [AutherController::class, 'index']);

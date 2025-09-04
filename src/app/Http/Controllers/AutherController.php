@@ -13,5 +13,7 @@ class AutherController extends Controller
         $authors = Author::all();
         dd($authors); // 追加
         return view('index', ['authors' => $authors]);
+
+
     }
 }
